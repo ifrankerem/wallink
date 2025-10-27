@@ -1,198 +1,135 @@
-# Wallink - Sui zkLogin Linktree
+README.md: |
+  # 🐋 Walrus On-Chain LinkTree  
+  **A decentralized version of LinkTree — built on Sui Network and Walrus Sites**  
+  *Developed by [@ifrankerem](https://github.com/ifrankerem), [@erenakay1](https://github.com/erenakay1), and [@Theedevriim](https://github.com/Theedevriim) for the Sui Hackathon.*
 
-Modern bir Linktree alternatifi, Sui blockchain ve zkLogin entegrasyonu ile.
+  ---
 
-## 🚀 Özellikler
+  ## 🌐 Overview
 
-- **zkLogin Entegrasyonu**: Google ile giriş yapma
-- **Sui Blockchain**: Merkeziyetsiz profil yönetimi
-- **Sponsored Transactions**: Kullanıcılar için ücretsiz işlemler
-- **Modern UI**: Framer Motion animasyonları
-- **Responsive Design**: Tüm cihazlarda çalışır
+  **Walrus On-Chain LinkTree** is a fully decentralized LinkTree alternative where user profiles, social links, and metadata are stored **on-chain** using the **Sui blockchain** and **Walrus Sites** infrastructure.  
+  Each user profile exists as an on-chain object and is accessible through a **custom SuiNS domain** or a **B36 Walrus site URL**.
 
-## 📁 Proje Yapısı
+  > Our goal was to demonstrate how Web3 identities and Web2-style personalization can merge seamlessly through decentralized storage.
 
-```
-wallink_final/
-├── backend/          # Express.js backend API
-├── ui/               # React frontend
-├── move/            # Move smart contracts
-└── .gitignore       # Git ignore rules
-```
+  ---
 
-## 🛠️ Kurulum
+  ## 💡 What It Does
 
-### 1. Repository'yi klonlayın
+  - Users can **create, update, and publish** their own LinkTree-like profiles directly on-chain.  
+  - Each profile stores:
+    - On-chain name/title  
+    - Avatar CID (stored via Walrus)  
+    - Bio and short description  
+    - List of links (label + URL)  
+    - Theme or color configuration  
 
-```bash
-git clone <repo-url>
-cd wallink_final
-```
+  - The **frontend** (React + Vite + TypeScript) is built as a **Walrus Site**, hosted and retrieved directly from the Walrus network.  
+  - Each user’s on-chain object can be viewed publicly at:
+    ```
+    https://<b36-oid>.trwal.app/
+    ```
+    or, if connected to SuiNS:
+    ```
+    https://<username>.trwal.app/
+    ```
 
-### 2. Backend Kurulumu
+  ---
 
-```bash
-cd backend
-npm install
-cp .env.example .env
-# .env dosyasını düzenleyin
-npm start
-```
+  ## 🧱 Architecture
 
-### 3. Frontend Kurulumu
+  **Backend (On-chain Logic)**
+  - Built using **Move** smart contracts on the Sui network.  
+  - Defines a single `LinkTreeProfile` object that stores user data on-chain.  
+  - Dynamic fields are used for name → object_id mappings, enabling readable resolution.
 
-```bash
-cd ui
-npm install
-cp .env.example .env.local
-# .env.local dosyasını düzenleyin
-npm run dev
-```
+  **Frontend**
+  - Developed with **React**, **Vite**, and **Mysten dApp Kit**.  
+  - Allows wallet connection, profile creation, editing, and viewing.  
+  - Data is retrieved through Sui RPC via the Mysten TypeScript SDK.
 
-## 🌐 Deploy (Production)
+  **Deployment**
+  - Hosted as a Walrus Site using the **site-builder CLI**.  
+  - Deployed with:
+    ```bash
+    site-builder deploy ./dist --epochs 1
+    ```
+  - Configured via `ws-resources.json` and connected with SuiNS for readable names.
 
-### Backend Deploy (Render)
+  ---
 
-1. **Repository'yi GitHub'a push edin**
-2. **Render.com'da yeni Web Service oluşturun**
-3. **GitHub repository'yi bağlayın**
-4. **Build & Deploy ayarları:**
-   ```
-   Build Command: npm install
-   Start Command: npm start
-   ```
-5. **Environment Variables ekleyin:**
-   ```
-   SUI_NETWORK=testnet
-   SUI_RPC_URL=https://fullnode.testnet.sui.io:443
-   PRIVATE_KEY=your_sui_private_key_here
-   WALLET_ADDRESS=your_sui_wallet_address_here
-   LINKTREE_PACKAGE_ID=your_package_id_here
-   LINKTREE_MODULE_NAME=linktree_nft
-   DEFAULT_GAS_BUDGET=50000000
-   NODE_ENV=production
-   ALLOWED_ORIGINS=https://your-frontend-domain.com
-   ```
+  ## 🔗 Core Technologies
 
-### Frontend Deploy (Vercel/Netlify)
+  - **Walrus Sites** for decentralized hosting  
+  - **Sui Network** for on-chain object management  
+  - **Mysten dApp Kit** for wallet connection and RPC calls  
+  - **Move** for smart contract logic  
+  - **SuiNS** for human-readable domain integration  
+  - **React + Vite + TypeScript** for the frontend  
 
-1. **ui/ klasörünü ayrı repository olarak deploy edin**
-2. **Environment Variables:**
-   ```
-   VITE_ENOKI_API_KEY=your_enoki_api_key_here
-   VITE_GOOGLE_CLIENT_ID=your_google_client_id_here
-   VITE_REDIRECT_URI=https://your-domain.com
-   ```
+  ---
 
-## ⚙️ Yapılandırma
+  ## 🚀 Getting Started
 
-### Backend (.env)
+  ### 1️⃣ Clone the repository
+  ```bash
+  git clone https://github.com/ifrankerem/walrus-onchain-linktree.git
+  cd walrus-onchain-linktree
+  ```
 
-```bash
-SUI_NETWORK=testnet
-SUI_RPC_URL=https://fullnode.testnet.sui.io:443
-PRIVATE_KEY=your_private_key_here
-WALLET_ADDRESS=your_wallet_address_here
-PORT=3001
-ALLOWED_ORIGINS=http://localhost:5176
-```
+  ### 2️⃣ Install dependencies
+  ```bash
+  npm install
+  ```
 
-### Frontend (.env.local)
+  ### 3️⃣ Run the frontend locally
+  ```bash
+  npm run dev
+  ```
 
-```bash
-VITE_ENOKI_API_KEY=your_enoki_api_key_here
-VITE_GOOGLE_CLIENT_ID=your_google_client_id_here
-VITE_REDIRECT_URI=http://localhost:5176
-```
+  ### 4️⃣ Build and deploy to Walrus
+  ```bash
+  npm run build
+  site-builder deploy ./dist --epochs 1
+  ```
 
-## 🔑 API Keys
+  ---
 
-### Enoki API Key
+  ## 🌍 Deployment Access
 
-1. [Enoki Dashboard](https://enoki.mystenlabs.com) adresine gidin
-2. Yeni proje oluşturun
-3. API key'ini kopyalayın
+  Once deployed:
+  - Access via **B36**:  
+    `https://<b36-hash>.trwal.app/`
+  - Access via **SuiNS name**:  
+    `https://<name>.trwal.app/`
 
-### Google OAuth Client ID
+  ---
 
-1. [Google Cloud Console](https://console.cloud.google.com) adresine gidin
-2. Yeni proje oluşturun veya mevcut projeyi seçin
-3. "APIs & Services" > "Credentials" bölümüne gidin
-4. "Create Credentials" > "OAuth 2.0 Client ID" seçin
-5. Application type: "Web application"
-6. Authorized redirect URIs: `http://localhost:5176`
-7. Client ID'yi kopyalayın
+  ## 🧠 Key Learnings
 
-## 🚀 Kullanım
+  - How to build **fully on-chain dApps** using Sui and Move  
+  - Integrating **decentralized hosting** with Walrus Sites  
+  - Managing on-chain objects and RPC queries through Mysten SDK  
+  - Using **dynamic fields** for object resolution and **SuiNS** for human-readable identities  
+  - Deploying decentralized frontends directly to **TRWal Portal**
 
-1. **Backend'i başlatın**: `cd backend && npm start`
-2. **Frontend'i başlatın**: `cd ui && npm run dev`
-3. **Tarayıcıda açın**: `http://localhost:5176`
-4. **"Connect with Google" butonuna tıklayın**
-5. **Gmail hesabınızı seçin**
-6. **Profil oluşturun ve linklerinizi ekleyin**
+  ---
 
-## 🔧 Teknolojiler
+  ## 🧩 Future Improvements
 
-### Frontend
+  - Multi-profile management per wallet  
+  - Customizable themes and on-chain settings  
+  - zkLogin integration for non-wallet users  
+  - Sponsored transactions via Enoki SDK  
+  - Flatland-style dynamic routing for every object  
 
-- **React 18** + TypeScript
-- **Vite** - Build tool
-- **Tailwind CSS v4** - Styling
-- **Framer Motion** - Animations
-- **@mysten/dapp-kit** - Sui wallet integration
-- **@mysten/enoki** - zkLogin integration
+  ---
 
-### Backend
+  ## 📜 License
 
-- **Node.js** + Express.js
-- **@mysten/sui.js** - Sui blockchain interaction
-- **CORS** + **Helmet** - Security
-- **Rate limiting** - API protection
+  This project was developed for the **Sui Hackathon**.  
+  It is open for educational and portfolio use — feel free to explore and learn.
 
-### Blockchain
+  ---
 
-- **Sui Network** - Testnet
-- **Move Language** - Smart contracts
-- **zkLogin** - Privacy-preserving authentication
-
-## 📝 API Endpoints
-
-### Backend API
-
-- `GET /` - Health check
-- `POST /api/sponsor/create-profile` - Profil oluşturma
-- `POST /api/sponsor/add-link` - Link ekleme
-- `GET /api/sponsor/health` - Servis durumu
-
-## 🔒 Güvenlik
-
-- Tüm `.env` dosyaları `.gitignore` ile korunur
-- Rate limiting ile API koruması
-- CORS yapılandırması
-- Helmet.js ile güvenlik headers
-
-## 🐛 Hata Giderme
-
-### "Google zkLogin wallet bulunamadı"
-
-- Enoki API key'in doğru olduğundan emin olun
-- Google Client ID'nin doğru olduğundan emin olun
-- Network bağlantınızı kontrol edin
-
-### "Backend bağlantı hatası"
-
-- Backend'in çalışır durumda olduğundan emin olun
-- CORS ayarlarını kontrol edin
-- Port çakışması olup olmadığını kontrol edin
-
-## 📄 Lisans
-
-Bu proje açık kaynak kodludur.
-
-## 🤝 Katkıda Bulunma
-
-1. Fork edin
-2. Feature branch oluşturun
-3. Değişikliklerinizi commit edin
-4. Pull request açın
+  🧑‍💻 *Developed with care by [@ifrankerem](https://github.com/ifrankerem), [@erenakay1](https://github.com/erenakay1), and [@Theedevriim](https://github.com/Theedevriim)*
