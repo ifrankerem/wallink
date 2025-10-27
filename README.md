@@ -1,4 +1,3 @@
-README.md: |
   # 🐋 Walrus On-Chain LinkTree  
   **A decentralized version of LinkTree — built on Sui Network and Walrus Sites**  
   *Developed by [@ifrankerem](https://github.com/ifrankerem), [@erenakay1](https://github.com/erenakay1), and [@Theedevriim](https://github.com/Theedevriim) for the Sui Hackathon.*
