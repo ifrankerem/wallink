@@ -1,134 +1,150 @@
-  # 🐋 Walrus On-Chain LinkTree  
-  **A decentralized version of LinkTree — built on Sui Network and Walrus Sites**  
-  *Developed by [@ifrankerem](https://github.com/ifrankerem), [@erenakay1](https://github.com/erenakay1), and [@Theedevriim](https://github.com/Theedevriim) for the Sui Hackathon.*
+<div align="center">
 
-  ---
+# 🐋 wallink
 
-  ## 🌐 Overview
+**A fully on-chain LinkTree — profiles, links and metadata live on Sui, served from Walrus Sites.**
 
-  **Walrus On-Chain LinkTree** is a fully decentralized LinkTree alternative where user profiles, social links, and metadata are stored **on-chain** using the **Sui blockchain** and **Walrus Sites** infrastructure.  
-  Each user profile exists as an on-chain object and is accessible through a **custom SuiNS domain** or a **B36 Walrus site URL**.
+![Sui](https://img.shields.io/badge/Sui-network-6FBC4F?style=flat-square)
+![Move](https://img.shields.io/badge/smart%20contracts-Move-000?style=flat-square)
+![Walrus](https://img.shields.io/badge/hosting-Walrus%20Sites-00C2FF?style=flat-square)
+![Stars](https://img.shields.io/github/stars/ifrankerem/wallink?style=flat-square)
 
-  > Our goal was to demonstrate how Web3 identities and Web2-style personalization can merge seamlessly through decentralized storage.
+</div>
 
-  ---
+> A decentralized LinkTree built by [@ifrankerem](https://github.com/ifrankerem),
+> [@erenakay1](https://github.com/erenakay1) and [@Theedevriim](https://github.com/Theedevriim)
+> for the Sui Hackathon.
 
-  ## 💡 What It Does
+---
 
-  - Users can **create, update, and publish** their own LinkTree-like profiles directly on-chain.  
-  - Each profile stores:
-    - On-chain name/title  
-    - Avatar CID (stored via Walrus)  
-    - Bio and short description  
-    - List of links (label + URL)  
-    - Theme or color configuration  
+## 📋 Table of Contents
 
-  - The **frontend** (React + Vite + TypeScript) is built as a **Walrus Site**, hosted and retrieved directly from the Walrus network.  
-  - Each user’s on-chain object can be viewed publicly at:
-    ```
-    https://<b36-oid>.trwal.app/
-    ```
-    or, if connected to SuiNS:
-    ```
-    https://<username>.trwal.app/
-    ```
+- [About](#about)
+- [How It Works](#how-it-works)
+- [Architecture](#architecture)
+- [Tech Stack](#tech-stack)
+- [Getting Started](#getting-started)
+- [Deployment](#deployment)
+- [Key Learnings](#key-learnings)
+- [Roadmap](#roadmap)
+- [Author](#author)
 
-  ---
+---
 
-  ## 🧱 Architecture
+## 📖 About
 
-  **Backend (On-chain Logic)**
-  - Built using **Move** smart contracts on the Sui network.  
-  - Defines a single `LinkTreeProfile` object that stores user data on-chain.  
-  - Dynamic fields are used for name → object_id mappings, enabling readable resolution.
+**wallink** is a LinkTree rebuilt to be **trustless**. Each profile is an
+on-chain object on Sui holding the name, bio, avatar (a Walrus blob ID), links
+and theme; the frontend is a static site served straight off **Walrus Sites**
+with no backend in the trust path.
 
-  **Frontend**
-  - Developed with **React**, **Vite**, and **Mysten dApp Kit**.  
-  - Allows wallet connection, profile creation, editing, and viewing.  
-  - Data is retrieved through Sui RPC via the Mysten TypeScript SDK.
+Everyone can view them by object ID or SuiNS name — no server holds your list.
 
-  **Deployment**
-  - Hosted as a Walrus Site using the **site-builder CLI**.  
-  - Deployed with:
-    ```bash
-    site-builder deploy ./dist --epochs 1
-    ```
-  - Configured via `ws-resources.json` and connected with SuiNS for readable names.
+---
 
-  ---
+## ⚙️ How It Works
 
-  ## 🔗 Core Technologies
+1. The user connects a wallet and **creates / edits / publishes** a profile.
+2. Profile fields are written into a Move object on Sui.
+3. Avatar images go to **Walrus** storage; the blob ID is stored on-chain.
+4. Resolution runs through Move dynamic fields (name → object_id).
+5. The rendered site is published to **Walrus Sites** and pinned for N epochs.
 
-  - **Walrus Sites** for decentralized hosting  
-  - **Sui Network** for on-chain object management  
-  - **Mysten dApp Kit** for wallet connection and RPC calls  
-  - **Move** for smart contract logic  
-  - **SuiNS** for human-readable domain integration  
-  - **React + Vite + TypeScript** for the frontend  
+Each profile is reachable at a URL derived from its object ID, or from a SuiNS
+name if one is registered.
 
-  ---
+---
 
-  ## 🚀 Getting Started
+## 🏗️ Architecture
 
-  ### 1️⃣ Clone the repository
-  ```bash
-  git clone https://github.com/ifrankerem/walrus-onchain-linktree.git
-  cd walrus-onchain-linktree
-  ```
+```
+Sui blockchain                     Walrus storage
+┌────────────────────────┐         ┌──────────────────────┐
+│ LinkTreeProfile object │─blob──▶ │ avatars / assets     │
+│ Dynamic field: name→O  │         │ epochs pinned        │
+└──────────┬─────────────┘         └──────────────────────┘
+           │ RPC
+           ▼
+  Frontend (React + Vite + TS + dApp Kit)
+  └── deployed as a Walrus Site (static)
+```
 
-  ### 2️⃣ Install dependencies
-  ```bash
-  npm install
-  ```
+---
 
-  ### 3️⃣ Run the frontend locally
-  ```bash
-  npm run dev
-  ```
+## 🛠️ Tech Stack
 
-  ### 4️⃣ Build and deploy to Walrus
-  ```bash
-  npm run build
-  site-builder deploy ./dist --epochs 1
-  ```
+| Layer | Technology |
+|---|---|
+| Smart contracts | **Move** on the Sui network |
+| Data | Sui RPC, Mysten TypeScript SDK |
+| Wallet / auth | Mysten dApp Kit, SuiNS |
+| Frontend | React, Vite, TypeScript |
+| Hosting | Walrus Sites (site-builder CLI) |
 
-  ---
+---
 
-  ## 🌍 Deployment Access
+## 🚀 Getting Started
 
-  Once deployed:
-  - Access via **B36**:  
-    `https://<b36-hash>.trwal.app/`
-  - Access via **SuiNS name**:  
-    `https://<name>.trwal.app/`
+**Prerequisites:** Node.js and npm, a Sui wallet, Sui CLI.
 
-  ---
+```sh
+git clone https://github.com/ifrankerem/wallink.git
+cd wallink
+npm install
+npm run dev          # local frontend
+```
 
-  ## 🧠 Key Learnings
+Publish the Move contract:
 
-  - How to build **fully on-chain dApps** using Sui and Move  
-  - Integrating **decentralized hosting** with Walrus Sites  
-  - Managing on-chain objects and RPC queries through Mysten SDK  
-  - Using **dynamic fields** for object resolution and **SuiNS** for human-readable identities  
-  - Deploying decentralized frontends directly to **TRWal Portal**
+```sh
+cd move && sui client publish --gas-budget 100000000
+```
 
-  ---
+---
 
-  ## 🧩 Future Improvements
+## 📤 Deployment
 
-  - Multi-profile management per wallet  
-  - Customizable themes and on-chain settings  
-  - zkLogin integration for non-wallet users  
-  - Sponsored transactions via Enoki SDK  
-  - Flatland-style dynamic routing for every object  
+```sh
+npm run build
+site-builder deploy ./dist --epochs 1
+```
 
-  ---
+Deployment uses `site-builder` against `ws-resources.json`; the site object
+owner controls later updates.
 
-  ## 📜 License
+---
 
-  This project was developed for the **Sui Hackathon**.  
-  It is open for educational and portfolio use — feel free to explore and learn.
+## 🧠 Key Learnings
 
-  ---
+- Building a **fully on-chain dApp** with Sui and Move.
+- Serving a frontend straight from **decentralised storage** with Walrus Sites.
+- Storing references in **dynamic fields** and resolving them by a readable key.
+- Combining **SuiNS** identity with a Web2-style profile layout.
 
-  🧑‍💻 *Developed with care by [@ifrankerem](https://github.com/ifrankerem), [@erenakay1](https://github.com/erenakay1), and [@Theedevriim](https://github.com/Theedevriim)*
+---
+
+## 🗺️ Roadmap
+
+- Multi-profile management per wallet
+- More theme and on-chain configuration options
+- zkLogin for users without a wallet
+- Sponsored transactions via the Enoki SDK
+
+---
+
+## 📄 License
+
+Built for the **Sui Hackathon** — open for educational and portfolio use.
+
+---
+
+## 👤 Author
+
+**İrfan Kerem Arslan** — [@ifrankerem](https://github.com/ifrankerem) with
+[@erenakay1](https://github.com/erenakay1) and [@Theedevriim](https://github.com/Theedevriim)
+
+---
+
+## 🙏 Acknowledgements
+
+- [awesome-readme](https://github.com/matiassingers/awesome-readme) — structure inspiration for this README
